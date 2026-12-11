@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Trang Quản Trị Ngân Hàng — giao diện dùng chung
+   (Tailwind Play CDN xử lý phần lớn utility; tệp này chứa các thành phần
+   riêng của ứng dụng: sidebar, modal, bảng, thông báo, hiệu ứng.)
+   ========================================================================== */
+
+:root {
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --surface: #ffffff;
+    --page-bg: #f4f7f9;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --ring: rgba(37, 99, 235, 0.45);
+}
+
+body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background-color: rgba(37, 99, 235, 0.18);
+}
+
+/* --- Thanh cuộn tùy chỉnh --- */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f8fafc;
+}
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 0;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background-color: #f8fafc;
+}
+
+/* --- Mục điều hướng đang chọn --- */
+.sidebar-item {
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.sidebar-item.sidebar-item-active,
+.sidebar-item.sidebar-item-active:hover,
+.sidebar-item.sidebar-item-active:focus-visible {
+    background-color: var(--brand) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.5), 0 4px 6px -4px rgba(59, 130, 246, 0.5);
+}
+
+/* --- Sidebar trượt trên mobile --- */
+#sidebar {
+    transform: translateX(-100%);
+}
+#sidebar.is-open {
+    transform: translateX(0);
+}
+#sidebar-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+#sidebar-overlay.is-open {
+    opacity: 0.5;
+    pointer-events: auto;
+}
+@media (min-width: 768px) {
+    #sidebar {
+        transform: none;
+    }
+}
+
+/* --- Mục điều hướng bị vô hiệu hóa (bảo trì) --- */
+.is-disabled,
+.is-disabled:hover,
+.is-disabled:focus-visible {
+    color: #9ca3af !important;
+    background-color: transparent !important;
+    cursor: not-allowed !important;
+}
+.is-disabled svg {
+    color: #9ca3af;
+}
+
+/* --- Bóng đổ thẻ --- */
+.card-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Biểu tượng (kích thước do thuộc tính SVG quyết định) --- */
+svg.lucide {
+    flex-shrink: 0;
+}
+
+/* --- Khóa cuộn nền khi mở hộp thoại --- */
+.modal-open {
+    overflow: hidden;
+}
+
+/* --- Màn hình đăng xuất --- */
+#lockScreen.lock-visible {
+    display: flex;
+}
+
+/* --- Loading spinner --- */
+.spinner {
+    border-top-color: var(--brand);
+    border-left-color: var(--brand);
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Modal --- */
+.modal-overlay {
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay .modal-panel {
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+.modal-overlay:not(.hidden) .modal-panel {
+    transform: scale(1);
+}
+
+/* --- Nội dung dài trong bảng --- */
+.break-text-word {
+    word-break: normal;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+}
+.modal-table td {
+    vertical-align: top;
+    text-align: right;
+}
+.modal-table td:first-child {
+    text-align: left;
+}
+
+/* --- Ô có thể nhấn (xem hạn mức) --- */
+.clickable-cell {
+    cursor: pointer;
+    transition: color 0.1s;
+}
+.clickable-cell:hover,
+.clickable-cell:focus-visible {
+    color: var(--brand);
+}
+.clickable-cell:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* --- Bảng dữ liệu --- */
+tbody tr {
+    transition: background-color 0.12s ease;
+}
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* --- Liên kết bỏ qua điều hướng (accessibility) --- */
+.skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -3rem;
+    z-index: 2000;
+    background: var(--brand);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    transition: top 0.15s ease;
+}
+.skip-link:focus {
+    top: 0.75rem;
+}
+
+/* --- Trạng thái focus rõ ràng --- */
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+    outline-offset: 1px;
+}
+
+/* --- Thông báo nổi (toast) --- */
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-width: 240px;
+    max-width: 360px;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #1f2937;
+    font-size: 0.875rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--success);
+    pointer-events: auto;
+    animation: toast-in 0.22s ease-out;
+}
+.toast--error { border-left-color: var(--danger); }
+.toast--info { border-left-color: var(--brand); }
+.toast.is-leaving { animation: toast-out 0.2s ease-in forwards; }
+.toast svg { margin-top: 1px; }
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-out {
+    to { opacity: 0; transform: translateX(16px); }
+}
+
+/* --- Tiện ích nhỏ --- */
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trang quản trị ngân hàng - Bảng điều khiển dành cho quản trị viên: khách hàng, giao dịch và báo cáo tài chính.">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>Trang Quản Trị Ngân Hàng - Chuyên Nghiệp</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <!-- Font & giao diện -->
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+
+    <!-- Thư viện (đã tải về máy, không phụ thuộc CDN) -->
+    <script src="assets/vendor/tailwind-play.js"></script>
+</head>
+<body class="flex min-h-screen">
+
+    <a href="#content-area" class="skip-link">Bỏ qua điều hướng</a>
+
+    <!-- Thanh Sidebar (Menu điều hướng) -->
+    <aside id="sidebar"
+           class="w-64 bg-white p-4 flex flex-col justify-between transition-transform duration-300 ease-in-out transform -translate-x-full md:translate-x-0 fixed md:relative z-30 h-screen overflow-hidden"
+           aria-label="Điều hướng chính">
+
+        <button id="sidebar-close" type="button"
+                class="md:hidden absolute top-3 right-3 p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition"
+                aria-label="Đóng menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex flex-col flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+            <!-- Logo/Tiêu đề -->
+            <div class="mb-6 border-b pb-4">
+                <div class="flex items-center">
+                    <img src="assets/img/techcombank.webp" alt="Techcombank Logo"
+                         class="w-full h-auto max-h-12 object-contain"
+                         onerror="this.onerror=null;this.src='assets/img/logo-fallback.svg'">
+                </div>
+                <p class="text-sm font-bold mt-2 text-center" style="color: #ff3333;">Vượt trội &gt; mỗi ngày</p>
+            </div>
+
+            <!-- Các mục điều hướng -->
+            <nav class="space-y-1.5">
+                <!-- Các mục HOẠT ĐỘNG -->
+                <a href="#/tong_quan" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700 sidebar-item-active"
+                   data-page="tong_quan">
+                    <i data-lucide="layout-dashboard" class="mr-3"></i>
+                    Tổng Quan
+                </a>
+                <a href="#/quan_ly_khach_hang" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700"
+                   data-page="quan_ly_khach_hang">
+                    <i data-lucide="users" class="mr-3"></i>
+                    Quản Lý Khách Hàng
+                </a>
+                <a href="#/giao_dich" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700"
+                   data-page="giao_dich">
+                    <i data-lucide="arrow-left-right" class="mr-3"></i>
+                    Quản Lý Giao Dịch
+                </a>
+
+                <!-- Danh mục BỊ VÔ HIỆU HÓA: Hệ Thống & Vận Hành -->
+                <div class="pt-2 border-t mt-2">
+                    <p class="text-xs font-semibold uppercase text-gray-400 px-3 py-2">Hệ Thống &amp; Vận Hành</p>
+                </div>
+                <a href="#/quan_tri_tai_khoan" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700"
+                   data-page="quan_tri_tai_khoan">
+                    <i data-lucide="shield-check" class="mr-3"></i>
+                    Quản lý Tài khoản &amp; Bảo mật
+                </a>
+                <a href="#/phan_quyen" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700"
+                   data-page="phan_quyen">
+                    <i data-lucide="git-branch" class="mr-3"></i>
+                    Phân quyền Chi nhánh
+                </a>
+                <a href="#/quan_ly_quang_cao" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700"
+                   data-page="quan_ly_quang_cao">
+                    <i data-lucide="megaphone" class="mr-3"></i>
+                    Quản lý Quảng cáo
+                </a>
+                <a href="#/quan_ly_yeu_cau" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700"
+                   data-page="quan_ly_yeu_cau">
+                    <i data-lucide="clipboard-list" class="mr-3"></i>
+                    Quản lý Yêu cầu
+                </a>
+
+                <!-- Danh mục BỊ VÔ HIỆU HÓA: Báo cáo & Cài Đặt -->
+                <a href="#/bao_cao_thong_ke" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700"
+                   data-page="bao_cao_thong_ke">
+                    <i data-lucide="bar-chart-3" class="mr-3"></i>
+                    Báo cáo &amp; Thống kê
+                </a>
+                <a href="#/cai_dat" class="sidebar-item group flex items-center py-2.5 px-3 font-medium text-gray-700"
+                   data-page="cai_dat">
+                    <i data-lucide="settings" class="mr-3"></i>
+                    Cài Đặt Hệ Thống
+                </a>
+            </nav>
+        </div>
+
+        <!-- Thông tin người dùng/Đăng xuất -->
+        <div class="pt-4 border-t mt-4">
+            <div class="flex items-center p-2 bg-gray-50 rounded-lg">
+                <img src="assets/img/avatar.jpg" alt="Ảnh đại diện của Nguyễn Đình Tiến"
+                     class="w-10 h-10 mr-3 rounded-full shrink-0 object-cover">
+                <div class="text-sm min-w-0">
+                    <p class="font-semibold text-gray-800 truncate">Nguyễn Đình Tiến</p>
+                    <p class="text-xs text-gray-500 break-all">ADMIN_ID_987158926098163265</p>
+                    <p class="text-xs font-medium text-indigo-600 mt-0.5">PHÓ PHÒNG GIÁM SÁT</p>
+                </div>
+            </div>
+            <button id="logoutBtn" type="button"
+                    class="w-full mt-3 flex items-center justify-center p-2 text-red-600 bg-red-50 hover:bg-red-100 transition rounded-lg">
+                <i data-lucide="log-out" class="mr-2"></i>
+                Đăng Xuất
+            </button>
+        </div>
+    </aside>
+
+    <!-- Khu vực nội dung chính -->
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto min-w-0">
+
+        <!-- Header Bar (Thanh trên cùng) -->
+        <header class="flex justify-between items-center mb-6 gap-4">
+            <h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-gray-800">Tổng Quan</h1>
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <button id="syncBtn" type="button"
+                        class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition"
+                        aria-label="Cấu hình đồng bộ dữ liệu">
+                    <i data-lucide="cloud" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Đồng bộ</span>
+                </button>
+                <!-- Nút mở/đóng sidebar cho mobile -->
+                <button id="menu-toggle" type="button"
+                        class="md:hidden p-2 text-gray-600 hover:bg-gray-100 transition rounded-lg"
+                        aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Nội dung của từng trang sẽ được hiển thị ở đây -->
+        <section id="content-area" aria-live="polite" tabindex="-1" class="focus:outline-none">
+            <div class="flex items-center justify-center gap-3 py-24 text-gray-400">
+                <div class="spinner w-6 h-6 border-4 border-gray-200 rounded-full"></div>
+                <span>Đang tải dữ liệu...</span>
+            </div>
+        </section>
+
+        <!-- Overlay cho mobile menu -->
+        <div id="sidebar-overlay"
+             class="fixed inset-0 bg-black opacity-0 z-20 transition-opacity duration-300 md:hidden pointer-events-none"></div>
+
+    </main>
+
+    <!-- Modal (Hộp thoại) Hiển Thị Số Liệu Dư Thuế -->
+    <div id="taxModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center hidden p-4"
+         role="dialog" aria-modal="true" aria-labelledby="taxModalTitle" aria-hidden="true">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-xl transform transition-all duration-300 scale-95 modal-panel flex flex-col max-h-[90vh]">
+            <!-- Header Modal -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 shrink-0">
+                <h3 id="taxModalTitle" class="text-xl font-bold text-gray-800 flex items-center">
+                    <i data-lucide="wallet" class="mr-3 text-blue-600"></i> Dữ Liệu Tài Chính &amp; Tiến Độ
+                </h3>
+                <button type="button" data-close-modal="taxModal" class="text-gray-400 hover:text-gray-600 transition" aria-label="Đóng hộp thoại">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Content Modal -->
+            <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+                <p class="text-gray-700">Thông tin chi tiết của khách hàng
+                    <span id="modalCustomerName" class="font-semibold text-blue-600">[Tên Khách Hàng]</span>:</p>
+
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <table class="min-w-full divide-y divide-gray-200 modal-table">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase w-1/2">Mục Dữ Liệu</th>
+                                <th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase w-1/2">Giá Trị</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taxTableBody" class="bg-white divide-y divide-gray-200 text-sm"></tbody>
+                    </table>
+                </div>
+
+                <div class="bg-blue-50 p-3 rounded-lg flex justify-between items-center gap-4 font-bold text-gray-800">
+                    <span>Tổng Số Dư Hiện Có</span>
+                    <span id="modalTotalTax" class="text-lg text-blue-600 break-text-word text-right">0 VND</span>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-lg flex justify-between items-center gap-4 font-bold text-gray-600">
+                    <span class="flex-[2]">Tổng thể doanh nghiệp</span>
+                    <span class="flex-[2] text-lg text-blue-600 break-words text-right">Hoàn tất. Đóng hồ sơ doanh nghiệp</span>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="p-5 border-t border-gray-200 flex justify-end shrink-0">
+                <button type="button" data-close-modal="taxModal"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-300 transition">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal chi tiết giao dịch -->
+    <div id="transactionModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center hidden p-4"
+         role="dialog" aria-modal="true" aria-labelledby="transactionModalTitle" aria-hidden="true">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-md modal-panel flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 shrink-0">
+                <h3 id="transactionModalTitle" class="text-xl font-bold text-gray-800 flex items-center">
+                    <i data-lucide="receipt-text" class="mr-3 text-blue-600"></i> Chi Tiết Giao Dịch
+                </h3>
+                <button type="button" data-close-modal="transactionModal" class="text-gray-400 hover:text-gray-600 transition" aria-label="Đóng hộp thoại">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+                <dl id="transactionDetailBody" class="divide-y divide-gray-100"></dl>
+            </div>
+            <div class="p-5 border-t border-gray-200 flex justify-end shrink-0">
+                <button type="button" data-close-modal="transactionModal"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-300 transition">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thêm khách hàng mới -->
+    <div id="addCustomerModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center hidden p-4"
+         role="dialog" aria-modal="true" aria-labelledby="addCustomerTitle" aria-hidden="true">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg modal-panel flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 shrink-0">
+                <h3 id="addCustomerTitle" class="text-xl font-bold text-gray-800 flex items-center">
+                    <i data-lucide="user-plus" class="mr-3 text-blue-600"></i> Thêm Khách Hàng Mới
+                </h3>
+                <button type="button" data-close-modal="addCustomerModal" class="text-gray-400 hover:text-gray-600 transition" aria-label="Đóng hộp thoại">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <form id="addCustomerForm" novalidate class="flex flex-col min-h-0">
+                <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+                    <div>
+                        <label for="newCustomerName" class="block text-sm font-medium text-gray-700 mb-1">
+                            Tên khách hàng <span class="text-red-500">*</span>
+                        </label>
+                        <input id="newCustomerName" name="name" type="text" maxlength="120" autocomplete="off"
+                               class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition"
+                               placeholder="VD: Nguyễn Văn An">
+                        <p class="text-xs text-red-600 mt-1 hidden" data-error-for="name"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="newCustomerId" class="block text-sm font-medium text-gray-700 mb-1">
+                                ID khách hàng <span class="text-red-500">*</span>
+                            </label>
+                            <input id="newCustomerId" name="id" type="text" maxlength="20" autocomplete="off"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition font-mono"
+                                   placeholder="VD: KH01001">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="id"></p>
+                        </div>
+                        <div>
+                            <label for="newCustomerAccount" class="block text-sm font-medium text-gray-700 mb-1">
+                                Số tài khoản <span class="text-red-500">*</span>
+                            </label>
+                            <input id="newCustomerAccount" name="accountNumber" type="text" inputmode="numeric" maxlength="20" autocomplete="off"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition font-mono"
+                                   placeholder="VD: 19035001820019">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="accountNumber"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="newCustomerType" class="block text-sm font-medium text-gray-700 mb-1">Loại tài khoản</label>
+                            <select id="newCustomerType" name="type"
+                                    class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition">
+                                <option value="Cá nhân">Cá nhân</option>
+                                <option value="Cá nhân cao cấp">Cá nhân cao cấp</option>
+                                <option value="Tiết kiệm cơ bản">Tiết kiệm cơ bản</option>
+                                <option value="Tiết kiệm lâu dài">Tiết kiệm lâu dài</option>
+                                <option value="Doanh nghiệp nhỏ">Doanh nghiệp nhỏ</option>
+                                <option value="Doanh nghiệp lớn">Doanh nghiệp lớn</option>
+                                <option value="Pháp lý Doanh nghiệp">Pháp lý Doanh nghiệp</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newCustomerBalance" class="block text-sm font-medium text-gray-700 mb-1">Số dư (VND)</label>
+                            <input id="newCustomerBalance" name="balanceValue" type="number" min="0" step="1000" value="0"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition tabular">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="balanceValue"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="newCustomerStatus" class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+                            <select id="newCustomerStatus" name="status"
+                                    class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition">
+                                <option value="Hoạt động">Hoạt động</option>
+                                <option value="Tạm khóa">Tạm khóa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newCustomerBiometrics" class="block text-sm font-medium text-gray-700 mb-1">Sinh trắc học</label>
+                            <select id="newCustomerBiometrics" name="biometrics"
+                                    class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition">
+                                <option value="Đã xác minh">Đã xác minh</option>
+                                <option value="Chưa xác minh">Chưa xác minh</option>
+                                <option value="Đang trong quá trình xác minh">Đang trong quá trình xác minh</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-500">Thông tin sẽ được thêm vào danh sách khách hàng đang hiển thị (dữ liệu mô phỏng, không gửi lên máy chủ).</p>
+                </div>
+
+                <div class="p-5 border-t border-gray-200 flex justify-end gap-3 shrink-0">
+                    <button type="button" data-close-modal="addCustomerModal"
+                            class="bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-300 transition">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                            class="bg-blue-600 text-white px-4 py-2 text-sm font-medium rounded-lg hover:bg-blue-700 transition">
+                        Thêm khách hàng
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal thêm giao dịch mới -->
+    <div id="addTransactionModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center hidden p-4"
+         role="dialog" aria-modal="true" aria-labelledby="addTransactionTitle" aria-hidden="true">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg modal-panel flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 shrink-0">
+                <h3 id="addTransactionTitle" class="text-xl font-bold text-gray-800 flex items-center">
+                    <i data-lucide="receipt-text" class="mr-3 text-blue-600"></i> Thêm Giao Dịch Mới
+                </h3>
+                <button type="button" data-close-modal="addTransactionModal" class="text-gray-400 hover:text-gray-600 transition" aria-label="Đóng hộp thoại">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <form id="addTransactionForm" novalidate class="flex flex-col min-h-0">
+                <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+                    <div>
+                        <label for="newTxnId" class="block text-sm font-medium text-gray-700 mb-1">
+                            ID giao dịch <span class="text-red-500">*</span>
+                        </label>
+                        <input id="newTxnId" name="id" type="text" maxlength="20" autocomplete="off"
+                               class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition font-mono"
+                               placeholder="VD: TXN2001">
+                        <p class="text-xs text-red-600 mt-1 hidden" data-error-for="id"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="newTxnSender" class="block text-sm font-medium text-gray-700 mb-1">
+                                Khách hàng gửi <span class="text-red-500">*</span>
+                            </label>
+                            <input id="newTxnSender" name="sender" type="text" maxlength="120" autocomplete="off"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition"
+                                   placeholder="VD: KH00001 hoặc Nguyễn Văn An">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="sender"></p>
+                        </div>
+                        <div>
+                            <label for="newTxnRecipient" class="block text-sm font-medium text-gray-700 mb-1">
+                                Khách hàng nhận <span class="text-red-500">*</span>
+                            </label>
+                            <input id="newTxnRecipient" name="recipient" type="text" maxlength="120" autocomplete="off"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition"
+                                   placeholder="VD: KH00002 hoặc Ngân hàng khác">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="recipient"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="newTxnType" class="block text-sm font-medium text-gray-700 mb-1">Loại giao dịch</label>
+                            <select id="newTxnType" name="type"
+                                    class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition">
+                                <option value="Chuyển khoản">Chuyển khoản</option>
+                                <option value="Rút tiền ATM">Rút tiền ATM</option>
+                                <option value="Thanh toán hóa đơn">Thanh toán hóa đơn</option>
+                                <option value="Nhận tiền">Nhận tiền</option>
+                                <option value="Thanh toán thẻ tín dụng">Thanh toán thẻ tín dụng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newTxnAmount" class="block text-sm font-medium text-gray-700 mb-1">
+                                Số tiền (VND) <span class="text-red-500">*</span>
+                            </label>
+                            <input id="newTxnAmount" name="amountValue" type="number" min="0" step="1000" autocomplete="off"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition tabular"
+                                   placeholder="VD: 5000000">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="amount"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="newTxnStatus" class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+                            <select id="newTxnStatus" name="status"
+                                    class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition">
+                                <option value="Thành công">Thành công</option>
+                                <option value="Đang chờ">Đang chờ</option>
+                                <option value="Thất bại">Thất bại</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newTxnTime" class="block text-sm font-medium text-gray-700 mb-1">
+                                Thời gian <span class="text-red-500">*</span>
+                            </label>
+                            <input id="newTxnTime" name="time" type="datetime-local"
+                                   class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition tabular">
+                            <p class="text-xs text-red-600 mt-1 hidden" data-error-for="time"></p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-500">Giao dịch mới sẽ được thêm vào đầu bảng (dữ liệu mô phỏng, không gửi lên máy chủ).</p>
+                </div>
+
+                <div class="p-5 border-t border-gray-200 flex justify-end gap-3 shrink-0">
+                    <button type="button" data-close-modal="addTransactionModal"
+                            class="bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-300 transition">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                            class="bg-blue-600 text-white px-4 py-2 text-sm font-medium rounded-lg hover:bg-blue-700 transition">
+                        Thêm giao dịch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal đồng bộ dữ liệu -->
+    <div id="syncModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center hidden p-4"
+         role="dialog" aria-modal="true" aria-labelledby="syncTitle" aria-hidden="true">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg modal-panel flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 shrink-0">
+                <h3 id="syncTitle" class="text-xl font-bold text-gray-800 flex items-center">
+                    <i data-lucide="cloud" class="mr-3 text-blue-600"></i> Đồng Bộ Dữ Liệu
+                </h3>
+                <button type="button" data-close-modal="syncModal" class="text-gray-400 hover:text-gray-600 transition" aria-label="Đóng hộp thoại">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+                <p class="text-sm text-gray-600">
+                    Dữ liệu thêm mới được lưu trên <span class="font-medium">Supabase</span> và dùng chung
+                    cho mọi thiết bị mở trang này.
+                </p>
+
+                <div class="bg-gray-50 rounded-lg p-3 text-sm">
+                    <p>Trạng thái: <span id="syncStatus" class="font-medium">Đã kết nối Supabase</span></p>
+                    <p class="text-xs text-gray-500 mt-1">
+                        Mọi thay đổi được ghi ngay lên database; máy khác mở trang sẽ thấy dữ liệu mới.
+                    </p>
+                </div>
+
+                <p class="text-xs text-gray-500">
+                    Nếu máy khác đang mở sẵn, bấm “Tải dữ liệu mới” để cập nhật mà không cần tải lại trang.
+                </p>
+            </div>
+
+            <div class="p-5 border-t border-gray-200 flex justify-end gap-3 shrink-0">
+                <button type="button" data-sync-action="pull"
+                        class="bg-blue-600 text-white px-4 py-2 text-sm font-medium rounded-lg hover:bg-blue-700 transition">
+                    Tải dữ liệu mới
+                </button>
+                <button type="button" data-close-modal="syncModal"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-300 transition">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận dùng chung -->
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center hidden p-4"
+         role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" aria-hidden="true">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-sm modal-panel">
+            <div class="p-5">
+                <div class="flex items-start gap-4">
+                    <div id="confirmIconWrap" class="p-2 bg-red-50 text-red-600 rounded-full shrink-0">
+                        <i id="confirmIcon" data-lucide="trash-2"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="confirmTitle" class="text-lg font-bold text-gray-800">Xác nhận</h3>
+                        <p id="confirmMessage" class="text-sm text-gray-600 mt-1"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="px-5 pb-5 flex justify-end gap-3">
+                <button type="button" id="confirmCancel"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-300 transition">
+                    Hủy
+                </button>
+                <button type="button" id="confirmOk"
+                        class="bg-red-600 text-white px-4 py-2 text-sm font-medium rounded-lg hover:bg-red-700 transition">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình sau khi đăng xuất -->
+    <div id="lockScreen" class="fixed inset-0 z-[1200] bg-slate-900/90 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8 text-center">
+            <img src="assets/img/techcombank.webp" alt="Techcombank" class="h-9 mx-auto object-contain"
+                 onerror="this.onerror=null;this.src='assets/img/logo-fallback.svg'">
+            <div class="mx-auto mt-6 w-14 h-14 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800 mt-4">Bạn đã đăng xuất</h2>
+            <p class="text-sm text-gray-500 mt-1">Phiên làm việc đã kết thúc an toàn.</p>
+            <button type="button" id="reloginBtn"
+                    class="mt-6 w-full bg-blue-600 text-white py-2.5 rounded-lg font-medium hover:bg-blue-700 transition">
+                Đăng nhập lại
+            </button>
+        </div>
+    </div>
+
+    <!-- Thông báo nổi -->
+    <div id="toast-root" class="fixed bottom-4 right-4 z-[1300] flex flex-col items-end gap-2 pointer-events-none" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="assets/vendor/chart.umd.min.js"></script>
+    <script src="assets/vendor/lucide.min.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/sync.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
